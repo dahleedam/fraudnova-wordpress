@@ -61,8 +61,8 @@ cd fraudnova-svn
 unzip -o ../fraudnova-1.0.0.zip -d trunk-tmp && rsync -a --delete trunk-tmp/fraudnova/ trunk/ && rm -rf trunk-tmp
 cp ../fraudnova-wordpress/.wordpress-org/* assets/
 svn add --force trunk assets
-svn ci -m "FraudNova 1.0.0" --username fraudnova
-svn cp trunk tags/1.0.0 && svn ci -m "Tag 1.0.0"
+svn cp trunk tags/1.0.0
+svn ci -m "FraudNova 1.0.0" --username dahleedam
 ```
 `Stable tag: 1.0.0` in `readme.txt` must match the tag folder.
 
@@ -80,3 +80,11 @@ order, the Orders settings tab, the Activity tab. Re-capture at a larger size an
 ## 5. After it is listed
 - Swap the install wording back to the directory link: `/docs#wordpress` and the COD guide in the app (`docs/DEPLOY.md` note of 2026-11-08).
 - Add the directory URL to the GitHub repo description and to fraudnova.com's integrations list.
+
+## 6. Approved and published
+- Approved 2026-11-15 (Review ID APPROVED fraudnova/dahleedam/12Nov26/T2 15Nov26/4.4A1).
+- First SVN commit r3804083 on 2026-11-16: trunk, `tags/1.0.0` and `assets/` in one commit, from `dist/fraudnova-1.0.0.zip`.
+  The working copy lives at `~/Herd/fraudnova-svn`. The SVN username is `dahleedam`; the SVN password is separate from the
+  login password (profile, Account & Security).
+- Next release: bump `Version:` and `Stable tag:`, build the zip, sync it into `trunk/`, `svn cp trunk tags/<version>`,
+  one `svn ci`. Asset changes go in `assets/` only and need no version bump.
